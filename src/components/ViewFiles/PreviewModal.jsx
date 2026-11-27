@@ -4,18 +4,19 @@ import { Card, CardImg, Modal, ModalFooter, ModalBody } from 'reactstrap';
 import Database from '../Services/Database/Database';
 import Caption from './Caption';
 
-const { card: CARD } = Database.IMAGE_PRESETS;
+const { thumb: THUMB, card: CARD, full: FULL } = Database.IMAGE_PRESETS;
 
-// The card shows a right-sized derived image (preset) and falls back to the original
-// file when the server has no such preset (older BraDypUS, preset not defined yet,
-// or a format the server cannot convert, e.g. TIFF). The modal shows the original.
+// The card shows a right-sized derived image (preset `card`, then `thumb` if it is not
+// available) and the modal the `full` preset, then `card`. The original file is never
+// requested: BraDypUS does not send it to anonymous visitors.
 export default class PreviewModal extends Component {
 
   constructor(props) {
     super(props);
     this.state = {
       modal: false,
-      cardFailed: false
+      cardFailed: false,
+      fullFailed: false
     };
 
     this.toggle = this.toggle.bind(this);
@@ -29,9 +30,9 @@ export default class PreviewModal extends Component {
 
   render(){
     const { file } = this.props;
-    const { cardFailed } = this.state;
-    const cardSrc  = Database.getFileUrl(file, cardFailed ? null : CARD);
-    const originalSrc = Database.getFileUrl(file);
+    const { cardFailed, fullFailed } = this.state;
+    const cardSrc = Database.getFileUrl(file, cardFailed ? THUMB : CARD);
+    const fullSrc = Database.getFileUrl(file, fullFailed ? CARD : FULL);
 
     return (
       <div>
@@ -51,7 +52,8 @@ export default class PreviewModal extends Component {
           <ModalBody>
             <div>
               <img style={ { width: "100%" } }
-                  src={originalSrc}
+                  src={fullSrc}
+                  onError={() => { if (!fullFailed) this.setState({ fullFailed: true }); }}
                   alt={ file.description || file.filename || '' } />
             </div>
           </ModalBody>

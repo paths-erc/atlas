@@ -50,26 +50,24 @@ const buildFilter = (tb, fld, op, val) => {
 
 export default class Database {
 
-  static getBaseUrl() {
-    return `${API_BASE}/projects/${APP}/`;
-  }
-
-  // Image presets (BraDypUS >= 5.18) are defined by an administrator in the app's
-  // settings (System configuration → App settings → Images). The name below must
-  // exist there as WebP:  card = ~800 px wide, fit inside  (record sidebar, ~2x retina).
-  // The full-size view in the modal uses the original file, no preset.
+  // Image presets are defined by an administrator in the app's settings (System
+  // configuration → App settings → Images), all WebP, all with "Who may be sent it:
+  // anyone, for files marked public":
+  //   thumb  200 x 200, fit inside   (always exists)
+  //   card   ~800 px wide, fit inside  (record sidebar, ~2x retina)
+  //   full   ~2000 px, fit inside      (full-size view in the modal)
+  // Since BraDypUS 5.30 files are addressed by their `uuid` (the integer id is not an
+  // address) and the original is never sent to anonymous visitors, so the site shows
+  // derived versions only: a file appears here when it is marked public.
   static get IMAGE_PRESETS() {
-    return { card: 'card' };
+    return { thumb: 'thumb', card: 'card', full: 'full' };
   }
 
-  // URL of a file attached to a record: the original, or a derived version when
-  // `preset` is given. The preset route is public and answers 404 when the preset
-  // does not exist, so callers should fall back to the original (see PreviewModal).
+  // URL of a derived version of a file attached to a record. The route is public and
+  // answers 404 when the preset does not exist or the file is not public, so callers
+  // fall back to a smaller preset (see PreviewModal).
   static getFileUrl(file, preset) {
-    if (preset) {
-      return `${API_BASE}/${APP}/api/file/${preset}/${file.id}.webp`;
-    }
-    return `${Database.getBaseUrl()}files/${file.id}.${file.ext}`;
+    return `${API_BASE}/${APP}/api/file/${preset}/${file.uuid}.webp`;
   }
 
   static getApp() {

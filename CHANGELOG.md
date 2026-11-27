@@ -4,6 +4,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- BraDypUS >= 5.30: images are addressed by the file `uuid` (`/{app}/api/file/{preset}/{uuid}.webp`);
+  the integer id and `projects/{app}/files/…` no longer work. The original is never requested
+  (it is not sent to anonymous visitors): cards use the `card` preset (fallback `thumb`), the
+  full-size view the new `full` preset (fallback `card`). **Before deploying**, in the BraDypUS
+  app settings create the preset `full` (WebP, ~2000 px, fit inside, public) and check that
+  `card` and `thumb` are public; files are shown only when marked public.
 
 ## [3.2.1] - 2026-11-17
 ### Changed
