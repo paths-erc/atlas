@@ -3,6 +3,11 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.4.0] - 2026-12-01
+### Added
+- Authors: the `authors.bibale` id is shown as a link to Bibale
+  (`https://bibale.irht.cnrs.fr/{id}`) in the External links panel, opening in a new tab
+
 ## [3.3.0] - 2026-11-27
 ### Changed
 - BraDypUS >= 5.30: images are addressed by the file `uuid` (`/{app}/api/file/{preset}/{uuid}.webp`);

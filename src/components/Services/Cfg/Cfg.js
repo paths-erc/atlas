@@ -25,6 +25,7 @@ export default {
       "authors.id",
       "authors.creator",
       "authors.cmclname",
+      "authors.bibale",
       "editors.cmclname",
       "places.creator",
       "places.hasplans",
@@ -120,6 +121,7 @@ export default {
         "authors:copticname",
         "authors:greekname",
         "authors:viaf",
+        "authors:bibale",
         "authors:title",
         "authors:status",
 
