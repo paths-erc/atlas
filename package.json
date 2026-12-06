@@ -15,7 +15,7 @@
     "@fortawesome/react-fontawesome": "^3.5.0",
     "axios": "^1.21.0",
     "detect-browser": "^5.3.0",
-    "dompurify": "^3.4.17",
+    "dompurify": "^3.5.0",
     "leaflet": "^1.9.4",
     "object-hash": "^3.0.0",
     "qs": "^6.17.1",
